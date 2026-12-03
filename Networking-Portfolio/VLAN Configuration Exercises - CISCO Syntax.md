@@ -287,7 +287,27 @@ write memory
 show ip interface brief
 ```
 
-Here I've been corrected, I omitted the step of creating the interface (which requires Interface VLAN 99) and accidentally went in priviledged exec mode instead of global configuration
+Here I've been corrected, I omitted the step of creating the interface (which requires Interface VLAN 99) and accidentally went in priviledged exec mode instead of global configuration, I re-wrote the correct configuration with these fixes:
+
+```
+enable
+configure terminal
+
+vlan 99
+exit
+
+Interface vlan 99
+ip address 192.168.99.2 255.255.255.0
+no shutdown
+
+exit
+
+ip default-gateway 192.168.99.1
+end
+write memory
+
+show ip interface brief
+```
 
 
 
